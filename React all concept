@@ -1,0 +1,169 @@
+3. React Fundamentals
+3.1 What is React?
+Answer: React is a JavaScript library used to build interactive user interfaces.
+Real-time example: Facebook, Instagram and shopping websites use component-based UI development.
+3.2 React with Vite
+Answer: Vite is a frontend build tool used to create and run React projects quickly.
+Create any Project we  use this commands
+npm create vite@latest my-react-app -- --template react
+THEN,
+cd my-react-app
+npm install
+npm run dev
+
+3.3 JSX
+Answer: JSX allows us to write HTML-like syntax inside JavaScript.
+</>javascript
+function App() {
+    return <h1>Hello React</h1>;
+}
+
+export default App;
+Real-time example: Display a welcome message on a shopping website.
+3.4 Components
+English: Components are reusable and independent pieces of a React user interface.
+          Components website के छोटे-छोटे reusable parts होते हैं।
+Examples:
+- Header
+- Footer
+- Navbar
+- ProductCard
+- Sidebar
+</>javascript
+function Header() {
+    return <h1>My Website</h1>;
+}
+
+export default Header;
+3.5 Props
+Answer: Props are used to pass data from a parent component to a child component.
+        Props का उपयोग parent component से child component में data भेजने के लिए किया जाता है।
+</>javascript>
+function Student(props) {
+    return <h2>{props.name}</h2>;
+}
+
+function App() {
+    return <Student name="Rahul" />;
+}
+Real-time example: Pass product name and price to a ProductCard component.
+3.6 Rendering Lists and Keys
+Answer: Rendering lists means displaying multiple items using JavaScript array methods. Keys help React identify each item.
+Rendering lists का मतलब कई items को एक साथ दिखाना है। Keys React को हर item पहचानने में मदद करती हैं।
+</>javascript
+const students = ["Rahul", "Amit", "Priya"];
+
+function App() {
+    return (
+        <div>
+            {students.map((student, index) => (
+                <h2 key={index}>{student}</h2>
+            ))}
+        </div>
+    );
+}
+Real-time example: Display multiple products in an online shopping website.
+3.7 React Project Structure
+English: Project structure organizes files into separate folders according to their responsibilities 
+         Project structure का मतलब code को सही folders और files में व्यवस्थित करना है।
+         
+         EXAMPLE
+         src/
+│
+├── components/
+│   ├── Header.jsx
+│   └── ProductCard.jsx
+│
+├── pages/
+│   └── Home.jsx
+│
+├── hooks/
+│   └── useProducts.js
+│
+├── services/
+│   └── api.js
+│
+├── App.jsx
+└── main.jsx
+Folder	              Purpose
+components	        Reusable UI parts
+pages	            Complete website pages
+hooks	            Reusable React logic
+services	        API and business service functions
+One component per file: Keep each component in its own file to improve readability and maintainability.
+               
+                     4. REACT STATE, EVENTS AND TODO APP 
+4.1 useState
+English: useState is a React Hook used to store and update data inside a component.
+Hindi: useState React का Hook है जिसका उपयोग component के अंदर data store और update करने के लिए किया जाता है।
+SYNTAX 
+</>javascript
+const [count, setCount] = useState(0);
+Meaning:
+- count –        Current value.
+- setCount –     Updates the value.
+- useState(0) –  Initial value is zero.
+Real-time example: A shopping cart quantity increases when the user clicks the Add button.
+4.2 Event Handling
+English: Event handling means responding to user actions such as clicks, typing and form submission.
+Hindi: Event handling का मतलब user के actions जैसे button click और typing पर response देना है।
+4.3 Controlled Forms
+English: A controlled form is a form where React state controls the input values.
+Hindi: Controlled form में input की value React state द्वारा control होती है।
+Real-time example: Registration form where the user's name and email are captured.
+4.4 Conditional Rendering
+English: Conditional rendering means displaying UI elements based on a condition.
+Hindi: Condition के आधार पर website पर अलग-अलग content दिखाना conditional rendering कहलाता है।
+Real-time example: Show Logout when a user is logged in, otherwise show Login.
+4.5 Component Design
+English: Component design means dividing a user interface into small reusable components.
+Hindi: Component design का मतलब बड़े UI को छोटे और reusable components में divide करना है।
+4.6 Todo App – Add, Toggle and Delete
+English: A Todo app is an application that allows users to manage daily tasks.
+Hindi: Todo app एक ऐसी application है जिसमें user अपने daily tasks add, complete और delete कर सकता है।
+                     
+                              5. USEEFFECT AND API INTEGRATION 
+
+5.1 useEffect
+English: useEffect is a React Hook used to perform side effects such as fetching data, subscriptions and synchronizing with external systems.
+Hindi: useEffect React Hook है जिसका उपयोग API से data fetch करने और component के बाहर की activities manage करने के लिए किया जाता है।                   
+                 SYNTAX
+useEffect(() => {
+    // Side effect code
+}, []);
+Syntax                                	Meaning
+useEffect(() => {})	              Runs after every render
+useEffect(() => {}, [])	          Runs after initial mount
+useEffect(() => {}, [count])	  Runs when count changes
+5.2 Fetching Data in React
+English: Fetching data means requesting information from an API or server.
+Hindi: Fetching data का मतलब API या server से information प्राप्त करना है।
+Real-time example: Display employee details from an Employee Management API.
+5.3 Loading and Error States
+Loading: Shows that data is being fetched.
+Hindi: Data आने तक loading message दिखाना।
+Error: Shows that something went wrong.
+Hindi: API या internet में problem आने पर error message दिखाना।
+Three possible UI states:
+1. Loading – Please wait.
+2. Success – Display data.
+3. Error – Something went wrong.
+5.4 API Layer and Services Folder
+English: An API layer is a separate place where all HTTP requests are managed.
+Hindi: API layer में सभी API requests को अलग file में manage किया जाता है।
+Why use services?
+- Code reusability.
+- Easy maintenance.
+- Clean components.
+- Centralized API calls.
+5.5 Environment Variables (.env)
+English: Environment variables store configuration values separately from application code.
+Hindi: Environment variables में API URL जैसी configuration values अलग file में रखी जाती हैं।
+Create .env: SYNTAX
+VITE_API_URL=https://jsonplaceholder.typicode.com
+In services/api.js: SYNTAX
+const BASE_URL = import.meta.env.VITE_API_URL;
+Important: Vite exposes variables prefixed with VITE_ to frontend code. Never put secret API keys in frontend environment variables.
+
+                       EXAM EXPLANATIONS
+The React frontend communicates with the Task Manager backend through API requests. The services folder handles HTTP calls, useEffect fetches data, and useState manages tasks and UI states.            
