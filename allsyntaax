@@ -1,0 +1,25 @@
+                             HTML SYNTAX
+<header>Welcome</header>
+<main>Content</main>
+<footer>Copyright</footer>
+                     
+                            CSS
+display: flex;
+display: grid;
+@media (max-width: 600px) {}
+
+                             JAVASCRIPT
+const name = "Rahul";
+const add = (a, b) => a + b;
+array.map(item => item);
+array.filter(item => item > 10);
+
+                            REACT
+const [count, setCount] = useState(0);
+useEffect(() => {
+    // API call
+}, []);
+
+                              API
+const response = await fetch(url);
+const data = await response.json();
